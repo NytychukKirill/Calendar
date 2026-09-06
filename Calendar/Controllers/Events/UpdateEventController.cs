@@ -1,6 +1,6 @@
 ﻿namespace Calendar.Controllers.Events
 {
-    public class DeleteEvent
+    public class UpdateEventController
     {
     }
 }
