@@ -19,7 +19,7 @@ namespace Calendar.Controllers.Events
         {
             if (newEvent.EndTime < newEvent.StartTime)
             {
-                return BadRequest("Дата закінчення не може бути раніше дати початку..");
+                return BadRequest("Дата закінчення не може бути раніше дати початку.");
             }
 
             context.Events.Add(newEvent);
