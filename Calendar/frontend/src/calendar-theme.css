@@ -1,0 +1,145 @@
+﻿/* 1. Затемняем дни, которые не входят в текущий месяц (вместо белого) */
+.rbc-off-range-bg {
+    background-color: #1a1a1a !important; /* Очень темный серый под твой фон */
+    opacity: 0.6; /* Эффект приглушенности/блюра */
+}
+
+/* Скрываем сами цифры для дней не из этого месяца (опционально, делает вид чище) */
+.rbc-off-range {
+    color: #555555 !important;
+}
+
+/* 2. Убираем сплошной белый фон для сегодняшнего дня */
+.rbc-today {
+    background-color: transparent !important;
+}
+
+/* 3. Делаем синий кружок для цифры сегодняшнего дня */
+/* rbc-now - это класс, который календарь вешает на контейнер с сегодняшней датой */
+.rbc-date-cell.rbc-now {
+    font-weight: bold;
+}
+
+    /* Внутри ячейки даты обычно лежит тег button или a */
+    .rbc-date-cell.rbc-now button,
+    .rbc-date-cell.rbc-now a {
+        background-color: #3b82f6 !important; /* Приятный синий цвет */
+        color: white !important;
+        border-radius: 50% !important; /* Превращаем квадрат в круг */
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 28px;
+        height: 28px;
+        margin: 4px; /* Небольшой отступ от краев ячейки */
+    }
+
+/* Делаем сетку чуть более аккуратной для темной темы */
+.rbc-month-view, .rbc-month-row, .rbc-day-bg, .rbc-header {
+    border-color: #333333 !important;
+}
+
+/* 1. Главный контейнер - эффект прозрачной тропической воды */
+.rbc-calendar {
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    color: #E0F2F1;
+}
+
+/* 2. Линии сетки - цвет морской волны */
+.rbc-month-view,
+.rbc-month-row,
+.rbc-day-bg,
+.rbc-header {
+    border-color: rgba(0, 255, 213, 0.15) !important;
+}
+
+/* 3. Шапка (дни недели) */
+.rbc-header {
+    padding: 10px 0;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #80DEEA; /* Яркий аквамарин */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid rgba(0, 255, 213, 0.3) !important;
+}
+
+/* 4. Сегодняшний день - легкое бирюзовое подсвечивание ячейки */
+.rbc-today {
+    background-color: rgba(0, 229, 255, 0.08) !important;
+}
+
+/* 5. Дни из других месяцев - затемняем, как глубину */
+.rbc-off-range-bg {
+    background-color: rgba(0, 15, 20, 0.3) !important;
+}
+
+.rbc-off-range {
+    color: rgba(128, 222, 234, 0.2) !important;
+}
+
+/* 6. Кружок сегодняшнего дня - Неоновый Aqua (Светится!) */
+.rbc-date-cell.rbc-now button,
+.rbc-date-cell.rbc-now a {
+    background: linear-gradient(135deg, #00E5FF, #00B0FF) !important;
+    color: #001524 !important; /* Темный текст для контраста на ярком фоне */
+    border-radius: 50% !important;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 4px;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.6); /* Неоновое свечение воды */
+}
+
+/* 7. Кнопки тулбара - эффект мокрого стекла */
+.rbc-toolbar button {
+    color: #E0F2F1 !important;
+    background: rgba(0, 229, 255, 0.05) !important;
+    border: 1px solid rgba(0, 229, 255, 0.2) !important;
+    border-radius: 8px !important;
+    padding: 6px 16px !important;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+    .rbc-toolbar button:hover {
+        background: rgba(0, 229, 255, 0.15) !important;
+        box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .rbc-toolbar button.rbc-active {
+        background: rgba(0, 229, 255, 0.3) !important;
+        border-color: rgba(0, 229, 255, 0.5) !important;
+        color: #FFFFFF !important;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+/* Отступы внутри ячеек дат */
+.rbc-date-cell {
+    padding: 4px;
+    font-size: 0.9rem;
+}
+
+/* Убираем стандартные отступы браузера и ограничения ширины от Vite */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    background-color: #001524; /* Заливаем фон подложки цветом глубин океана на всякий случай */
+}
+
+#root {
+    width: 100%;
+    max-width: none !important; /* Убиваем ограничение Vite в 1280px */
+    margin: 0;
+    padding: 0;
+}

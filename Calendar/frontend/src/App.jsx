@@ -1,122 +1,73 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react'
+import { Calendar, dateFnsLocalizer } from 'react-big-calendar'
+import { format, parse, startOfWeek, getDay } from 'date-fns'
+import { uk } from 'date-fns/locale/uk'
+import './calendar-theme.css'
+import 'react-big-calendar/lib/css/react-big-calendar.css'
+
+const locales = {
+    'uk': uk,
+}
+
+const localizer = dateFnsLocalizer({
+    format,
+    parse,
+    startOfWeek,
+    getDay,
+    locales,
+})
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [events, setEvents] = useState([])
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    useEffect(() => {
+        fetch('http://localhost:5000/api/events')
+            .then(response => response.json())
+            .then(data => {
+                const formattedEvents = data.map(event => ({
+                    id: event.id,
+                    title: event.title,
+                    start: new Date(event.startTime),
+                    end: new Date(event.endTime),
+                    allDay: event.isAllDay
+                }))
+                setEvents(formattedEvents)
+            })
+            .catch(error => console.error("Помилка при завантаженні:", error))
+    }, [])
 
-      <div className="ticks"></div>
+    // Настройка форматов текста (исправляем "Вересня" на "Вересень")
+    const formats = {
+        monthHeaderFormat: (date, culture, localizer) => {
+            // LLLL возвращает именительный падеж (вересень)
+            const text = localizer.format(date, 'LLLL yyyy', culture);
+            // Делаем первую букву заглавной
+            return text.charAt(0).toUpperCase() + text.slice(1);
+        }
+    }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+    return (
+        // 1. Убрали padding, добавили overflow: 'hidden', чтобы жестко заблокировать скролл
+        <div style={{
+            height: '100vh',
+            width: '100vw',
+            overflow: 'hidden',
+            background: 'linear-gradient(135deg, #001524 0%, #003a4a 40%, #005f73 80%, #0a9396 100%)',
+            color: '#E0F2F1',
+            fontFamily: '"Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+        }}>
+            {/* 2. Заголовок H2 удален, чтобы календарь занял 100% места */}
+            <Calendar
+                localizer={localizer}
+                events={events}
+                startAccessor="start"
+                endAccessor="end"
+                culture="uk"
+                formats={formats} // 3. Применяем наш фикс падежа
+                style={{ height: '100%', padding: '15px' }} // 4. Календарь на 100% высоты
+            />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    )
 }
 
 export default App
